@@ -13,7 +13,6 @@ from pathlib import Path
 
 import h5py
 import numpy as np
-from PIL import Image
 from tqdm import tqdm
 
 
@@ -129,6 +128,8 @@ def convert_hdf5_to_lerobot(task_dir, output_dir, repo_id=None,
         robot_type=robot_type or "unknown",
         use_videos=True,
         vcodec=vcodec,
+        streaming_encoding=True,
+        encoder_queue_maxsize=60,
     )
 
     for ep_info in tqdm(episodes, desc="Episodes"):
@@ -155,9 +156,7 @@ def convert_hdf5_to_lerobot(task_dir, output_dir, repo_id=None,
                 "task": task_name,
             }
             for cam in schema["camera_keys"]:
-                frame[f"observation.images.{cam}"] = Image.fromarray(
-                    cameras[cam][t].astype(np.uint8)
-                )
+                frame[f"observation.images.{cam}"] = cameras[cam][t]
             if qvel is not None:
                 frame["observation.velocity"] = qvel[t].astype(np.float32)
 
