@@ -1,3 +1,5 @@
+UPDATE YOUR ROBOT: `innate update --dev apply 0.5.0-rc9`
+
 ## App
 
 The latest Android app is [attached to this repo](https://github.com/innate-inc/robohacks-utils/releases/download/android-app-rc1/android-app.apk).
